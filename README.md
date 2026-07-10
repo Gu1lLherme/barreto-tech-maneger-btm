@@ -82,15 +82,14 @@ cp backend/.env.example backend/.env
 
 Preencha `backend/.env` com os dados reais do Supabase DEV (`btm-dev`) e com um `JWT_SECRET` seguro. O arquivo `.env` nao deve ser versionado.
 
-> Observacao: Spring Boot nao carrega `.env` automaticamente. Configure essas variaveis no terminal, na IDE ou em uma extensao/ferramenta de carregamento de ambiente antes de iniciar a aplicacao.
+Os scripts `run-dev.bat` e `run-prod.bat` carregam automaticamente as variaveis de `backend/.env` antes de iniciar o backend.
 
 ### 3. Executar o backend em DEV
 
 No Windows PowerShell:
 
 ```powershell
-cd backend
-.\mvnw.cmd spring-boot:run -Pdev
+.\run-dev.bat
 ```
 
 Em Linux/macOS:
@@ -111,8 +110,7 @@ http://localhost:8080
 Use somente com variaveis de producao configuradas:
 
 ```powershell
-cd backend
-.\mvnw.cmd spring-boot:run -Pprod
+.\run-prod.bat
 ```
 
 ### 5. Validar compilacao do backend
@@ -136,12 +134,16 @@ npm run dev
 
 ```powershell
 # Backend DEV
-cd backend
-.\mvnw.cmd spring-boot:run -Pdev
+.\run-dev.bat
+
+# Backend DEV limpando target antes de iniciar
+.\run-dev.bat clean
 
 # Backend PROD
-cd backend
-.\mvnw.cmd spring-boot:run -Pprod
+.\run-prod.bat
+
+# Backend PROD limpando target antes de iniciar
+.\run-prod.bat clean
 
 # Compilar sem testes
 cd backend
